@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Fila</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .botoes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .elemento {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .mensagem {
+            background: #dcfce7;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .info {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📋 Sistema de Fila</h1>
+    <p style="text-align:center">Estrutura de dados FIFO</p>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <div class="mensagem">{{ mensagem }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Adicionar elemento</h2>
+
+    <form action="/enfileirar" method="POST">
+        <input type="text" name="valor" placeholder="Digite um elemento" required>
+        <button type="submit" style="width:100%">Enfileirar</button>
+    </form>
+
+    <h2>Fila atual</h2>
+
+    <div class="fila">
+        {% if elementos %}
+            {% for elemento in elementos %}
+                <div class="elemento">{{ elemento }}</div>
+            {% endfor %}
+        {% else %}
+            <p>A fila está vazia.</p>
+        {% endif %}
+    </div>
+
+    <form action="/desenfileirar" method="POST">
+        <button type="submit" style="width:100%; background:#dc2626">
+            Desenfileirar (Remover primeiro)
+        </button>
+    </form>
+
+    <h2>Operações</h2>
+
+    <div class="botoes">
+        <button onclick="location.href='/consultar/peek'">Peek</button>
+        <button onclick="location.href='/consultar/front'">Front</button>
+        <button onclick="location.href='/consultar/rear'">Rear</button>
+        <button onclick="location.href='/consultar/size'">Size</button>
+        <button onclick="location.href='/consultar/isEmpty'">IsEmpty</button>
+        <button onclick="location.href='/consultar/print'">Print</button>
+    </div>
+
+    <div class="info">
+        <p><strong>Front:</strong> {{ front if front is not none else "Vazia" }}</p>
+        <p><strong>Rear:</strong> {{ rear if rear is not none else "Vazia" }}</p>
+        <p><strong>Quantidade:</strong> {{ tamanho }}</p>
+        <p><strong>Está vazia?</strong> {{ "Sim" if vazia else "Não" }}</p>
+    </div>
+
+</div>
+</body>
+</html>
